@@ -1,0 +1,31 @@
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = {
+  todos: [],
+}  //initially empty
+
+const todoSlice = createSlice({    
+  name: 'todos',
+  initialState,
+  reducers: {      //group of functions
+    addTodo: (state, action) => {
+      state.todos.push({
+        id: Date.now(),
+        text: action.payload,
+        completed: false,
+      })
+    },
+    deleteTodo: (state, action) => {
+      state.todos = state.todos.filter(todo => todo.id !== action.payload) //Loop through todos    Keep only those NOT matching ID
+    },
+    toggleTodo: (state, action) => {
+      const todo = state.todos.find(t => t.id === action.payload)
+      if (todo) {
+        todo.completed = !todo.completed
+      }
+    },
+  },
+})
+
+export const { addTodo, deleteTodo, toggleTodo } = todoSlice.actions
+export default todoSlice.reducer
